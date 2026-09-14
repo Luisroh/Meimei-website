@@ -282,31 +282,3 @@
 </script>
 
 {% endblock %}
-
-{% if settings.RECAPTCHA_SITE_KEY %}
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const form = document.getElementById('formContacto');
-
-        form.addEventListener('submit', function (e) {
-            e.preventDefault(); // Prevenir envío hasta tener el token
-
-            const btnEnviar = document.getElementById('btnEnviar');
-            btnEnviar.disabled = true;
-            btnEnviar.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando...';
-
-            // Obtener token de reCAPTCHA
-            grecaptcha.execute('{{ settings.RECAPTCHA_SITE_KEY }}', { action: 'contacto' })
-                .then(function (token) {
-                    document.getElementById('g-recaptcha-response').value = token;
-                    form.submit();
-                })
-                .catch(function (error) {
-                    alert('Error al verificar el CAPTCHA. Por favor, recarga la página e intenta de nuevo.');
-                    btnEnviar.disabled = false;
-                    btnEnviar.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar mensaje';
-                });
-        });
-    });
-</script>
-{% endif %}
