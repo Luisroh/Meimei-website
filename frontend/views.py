@@ -14,45 +14,11 @@ from .models import MensajeContacto, Servicio, ImagenGaleria
 import datetime
 import requests
 
-def validar_captcha(token):
-    """Valida el token de reCAPTCHA v3 con Google"""
-    secret = settings.RECAPTCHA_SECRET_KEY
-    
-    if not secret:
-        # Si no hay clave secreta, no validamos (solo en desarrollo)
-        return True
-    
-    payload = {
-        'secret': secret,
-        'response': token,
-    }
-    
-    try:
-        response = requests.post('https://www.google.com/recaptcha/api/siteverify', data=payload)
-        result = response.json()
-        
-        # V3 devuelve un score entre 0.0 y 1.0
-        # 0.5 o más = probable humano
-        score = result.get('score', 0)
-        return score >= 0.5 and result.get('success', False)
-        
-    except Exception as e:
-        print(f"Error al verificar CAPTCHA: {e}")
-        # En caso de error, permitimos el envío (para no bloquear a usuarios reales)
-        return True
 
 def contacto(request):
     
     if request.method == 'POST':
         form = ContactoForm(request.POST)
-        
-        # ✅ VALIDAR CAPTCHA
-        captcha_token = request.POST.get('g-recaptcha-response', '')
-        captcha_valido = validar_captcha(captcha_token)
-        
-        if not captcha_valido:
-            messages.error(request, 'No pudimos verificar que eres humano. Por favor, intenta de nuevo.')
-            return render(request, 'frontend/contacto.html', {'form': form})
         
         # ✅ RATE LIMITING MANUAL
         if 'last_submit_time' in request.session:

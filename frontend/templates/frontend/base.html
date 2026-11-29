@@ -19,9 +19,7 @@
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     {% block extra_css %}{% endblock %}
 
-    {% if settings.RECAPTCHA_SITE_KEY %}
-    <script src="https://www.google.com/recaptcha/api.js?render={{ settings.RECAPTCHA_SITE_KEY }}"></script>
-    {% endif %}
+
 </head>
 
 <body>
