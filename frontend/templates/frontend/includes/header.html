@@ -1,11 +1,10 @@
-<!-- frontend/templates/frontend/includes/header.html -->
 {% load static %}
 <header class="header">
     <nav class="navbar">
         <div class="nav-container">
-            <!-- Logo - CORREGIDO -->
+            <!-- Logo -->
             <a href="{% url 'frontend:home' %}" class="nav-logo">
-                <img src="{% static 'images/logo.png' %}" alt="Meimei Estética" class="logo-img">
+                {% comment %} <img src="{% static 'images/logo.png' %}" alt="Meimei Estética" class="logo-img"> {% endcomment %}
                 <span class="logo-text">Meimei</span>
             </a>
 
