@@ -125,10 +125,6 @@ def contacto(request):
     return render(request, 'frontend/contacto.html', {'form': form})
 
 def enviar_email_contacto(mensaje):
-
-    """Envía un email con los datos del formulario de contacto"""
-    
-    # Asunto del email
     subject = f"Nuevo mensaje de contacto - Meimei Estética - {mensaje.nombre}"
     
     # Mensaje para el administrador (email)
@@ -136,7 +132,7 @@ def enviar_email_contacto(mensaje):
         'nombre': mensaje.nombre,
         'email': mensaje.email,
         'telefono': mensaje.telefono or 'No especificado',
-        'servicio': mensaje.get_servicio_display() or 'No especificado',
+        'servicio': mensaje.servicio.nombre if mensaje.servicio else 'No especificado',
         'mensaje': mensaje.mensaje,
         'fecha': mensaje.fecha_envio.strftime('%d/%m/%Y %H:%M'),
     })
