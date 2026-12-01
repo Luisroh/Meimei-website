@@ -1,4 +1,3 @@
-# frontend/views.py
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
@@ -13,72 +12,6 @@ from .forms import ContactoForm
 from .models import MensajeContacto, Servicio, ImagenGaleria
 import datetime
 import requests
-
-
-def contacto(request):
-    
-    if request.method == 'POST':
-        form = ContactoForm(request.POST)
-        
-        # ✅ RATE LIMITING MANUAL
-        if 'last_submit_time' in request.session:
-            last_submit_str = request.session['last_submit_time']
-            last_submit = datetime.datetime.fromisoformat(last_submit_str)
-            now = tz.now()
-            time_diff = now - last_submit
-            
-            if time_diff < datetime.timedelta(minutes=1):
-                submit_count = request.session.get('submit_count', 0)
-                if submit_count >= 3:
-                    messages.error(request, 'Has enviado demasiados mensajes. Espera un momento.')
-                    return render(request, 'frontend/contacto.html', {'form': form})
-                
-                request.session['submit_count'] = submit_count + 1
-            else:
-                request.session['submit_count'] = 1
-        else:
-            request.session['submit_count'] = 1
-        
-        # Guardar timestamp como string ISO
-        request.session['last_submit_time'] = tz.now().isoformat()
-        
-        # ✅ PROCESAR FORMULARIO
-        if form.is_valid():
-            # Verificar duplicado
-            nombre = form.cleaned_data.get('nombre')
-            email = form.cleaned_data.get('email')
-            mensaje_texto = form.cleaned_data.get('mensaje')
-            
-            tiempo_limite = tz.now() - datetime.timedelta(minutes=5)
-            duplicado = MensajeContacto.objects.filter(
-                nombre=nombre,
-                email=email,
-                mensaje=mensaje_texto,
-                fecha_envio__gte=tiempo_limite
-            ).exists()
-            
-            if duplicado:
-                messages.warning(request, 'Ya hemos recibido tu mensaje. Te responderemos pronto. 💖')
-                return redirect('frontend:contacto')
-            
-            # Guardar mensaje
-            mensaje = form.save()
-            
-            # Enviar email
-            try:
-                enviar_email_contacto(mensaje)
-                messages.success(request, '¡Mensaje enviado con éxito! Te contactaremos pronto. 💖')
-            except Exception as e:
-                messages.error(request, 'Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.')
-                print(f"Error al enviar email: {e}")
-            
-            return redirect('frontend:contacto')
-        else:
-            messages.error(request, 'Por favor, corrige los errores en el formulario.')
-    else:
-        form = ContactoForm()
-    
-    return render(request, 'frontend/contacto.html', {'form': form})
 
 def home(request):
     servicios_destacados = Servicio.objects.filter(activo=True).order_by('orden')[:4]
@@ -98,71 +31,6 @@ def peluqueria(request):
 
 def galeria(request):
     return render(request, 'frontend/galeria.html')
-
-def contacto(request):
-    
-    if request.method == 'POST':
-        form = ContactoForm(request.POST)
-        
-        # ✅ RATE LIMITING MANUAL
-        if 'last_submit_time' in request.session:
-            last_submit_str = request.session['last_submit_time']
-            last_submit = datetime.fromisoformat(last_submit_str)
-            now = tz.now()
-            time_diff = now - last_submit
-            
-            if time_diff < timedelta(minutes=1):
-                submit_count = request.session.get('submit_count', 0)
-                if submit_count >= 3:
-                    messages.error(request, 'Has enviado demasiados mensajes. Espera un momento.')
-                    return render(request, 'frontend/contacto.html', {'form': form})
-                
-                request.session['submit_count'] = submit_count + 1
-            else:
-                request.session['submit_count'] = 1
-        else:
-            request.session['submit_count'] = 1
-        
-        # Guardar timestamp como string ISO
-        request.session['last_submit_time'] = tz.now().isoformat()
-        
-        # ✅ PROCESAR FORMULARIO
-        if form.is_valid():
-            # Verificar duplicado
-            nombre = form.cleaned_data.get('nombre')
-            email = form.cleaned_data.get('email')
-            mensaje_texto = form.cleaned_data.get('mensaje')
-            
-            tiempo_limite = tz.now() - timedelta(minutes=5)
-            duplicado = MensajeContacto.objects.filter(
-                nombre=nombre,
-                email=email,
-                mensaje=mensaje_texto,
-                fecha_envio__gte=tiempo_limite
-            ).exists()
-            
-            if duplicado:
-                messages.warning(request, 'Ya hemos recibido tu mensaje. Te responderemos pronto. 💖')
-                return redirect('frontend:contacto')
-            
-            # Guardar mensaje
-            mensaje = form.save()
-            
-            # Enviar email
-            try:
-                enviar_email_contacto(mensaje)
-                messages.success(request, '¡Mensaje enviado con éxito! Te contactaremos pronto. 💖')
-            except Exception as e:
-                messages.error(request, 'Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.')
-                print(f"Error al enviar email: {e}")
-            
-            return redirect('frontend:contacto')
-        else:
-            messages.error(request, 'Por favor, corrige los errores en el formulario.')
-    else:
-        form = ContactoForm()
-    
-    return render(request, 'frontend/contacto.html', {'form': form})
 
 def enviar_email_contacto(mensaje):
 
@@ -316,3 +184,65 @@ def galeria(request):
         'categorias': categorias,
     }
     return render(request, 'frontend/galeria.html', context)
+
+def contacto(request):
+    
+    if request.method == 'POST':
+        form = ContactoForm(request.POST)
+        
+        # RATE LIMITING MANUAL
+        if 'last_submit_time' in request.session:
+            last_submit_str = request.session['last_submit_time']
+            last_submit = datetime.fromisoformat(last_submit_str)
+            now = tz.now()
+            time_diff = now - last_submit
+            
+            if time_diff < timedelta(minutes=1):
+                submit_count = request.session.get('submit_count', 0)
+                if submit_count >= 3:
+                    messages.error(request, 'Has enviado demasiados mensajes. Espera un momento.')
+                    return render(request, 'frontend/contacto.html', {'form': form})
+                
+                request.session['submit_count'] = submit_count + 1
+            else:
+                request.session['submit_count'] = 1
+        else:
+            request.session['submit_count'] = 1
+        
+        # Guardar timestamp como string ISO
+        request.session['last_submit_time'] = tz.now().isoformat()
+        
+        # PROCESAR FORMULARIO
+        if form.is_valid():
+            nombre = form.cleaned_data.get('nombre')
+            email = form.cleaned_data.get('email')
+            mensaje_texto = form.cleaned_data.get('mensaje')
+            
+            tiempo_limite = tz.now() - timedelta(minutes=5)
+            duplicado = MensajeContacto.objects.filter(
+                nombre=nombre,
+                email=email,
+                mensaje=mensaje_texto,
+                fecha_envio__gte=tiempo_limite
+            ).exists()
+            
+            if duplicado:
+                messages.warning(request, 'Ya hemos recibido tu mensaje. Te responderemos pronto. 💖')
+                return redirect('frontend:contacto')
+        
+            mensaje = form.save()
+            
+            try:
+                enviar_email_contacto(mensaje)
+                messages.success(request, '¡Mensaje enviado con éxito! Te contactaremos pronto. 💖')
+            except Exception as e:
+                messages.error(request, 'Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.')
+                print(f"Error al enviar email: {e}")
+            
+            return redirect('frontend:contacto')
+        else:
+            messages.error(request, 'Por favor, corrige los errores en el formulario.')
+    else:
+        form = ContactoForm()
+    
+    return render(request, 'frontend/contacto.html', {'form': form})
