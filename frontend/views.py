@@ -33,51 +33,6 @@ def galeria(request):
     return render(request, 'frontend/galeria.html')
 
 @staff_member_required
-def enviar_respuesta(request, mensaje_id):
-    """Envía una respuesta al cliente y la guarda en la base de datos"""
-    mensaje = get_object_or_404(MensajeContacto, id=mensaje_id)
-    
-    if request.method == 'POST':
-        respuesta = request.POST.get('respuesta', '').strip()
-        
-        if respuesta:
-            # Guardar respuesta en la base de datos
-            mensaje.respuesta = respuesta
-            mensaje.fecha_respuesta = tz.now()
-            mensaje.respondido = True
-            mensaje.leido = True
-            mensaje.save()
-            
-            # Enviar email al cliente
-            try:
-                # Email en HTML
-                from django.template.loader import render_to_string
-                from django.core.mail import EmailMessage
-                
-                html_message = render_to_string('frontend/emails/respuesta_cliente.html', {
-                    'nombre': mensaje.nombre,
-                    'respuesta': respuesta,
-                    'mensaje_original': mensaje.mensaje,
-                })
-                
-                email = EmailMessage(
-                    subject=f'Respuesta a tu mensaje - Meimei Estética',
-                    body=html_message,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    to=[mensaje.email],
-                )
-                email.content_subtype = 'html'
-                email.send(fail_silently=False)
-                
-                messages.success(request, f'✅ Respuesta enviada a {mensaje.nombre}')
-            except Exception as e:
-                messages.error(request, f'❌ Error al enviar el email: {e}')
-        else:
-            messages.error(request, 'Por favor, escribe un mensaje antes de enviar.')
-    
-    return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/panel/mensajes/'))
-
-@staff_member_required
 def marcar_leido(request, mensaje_id):
     """Marca un mensaje como leído o no leído"""
     mensaje = get_object_or_404(MensajeContacto, id=mensaje_id)
@@ -247,3 +202,48 @@ def panel_mensajes(request):
     }
     
     return render(request, 'frontend/panel_mensajes.html', context)
+
+@staff_member_required
+def enviar_respuesta(request, mensaje_id):
+    """Envía una respuesta al cliente y la guarda en la base de datos"""
+    mensaje = get_object_or_404(MensajeContacto, id=mensaje_id)
+    
+    if request.method == 'POST':
+        respuesta = request.POST.get('respuesta', '').strip()
+        
+        if respuesta:
+            # Guardar respuesta en la base de datos
+            mensaje.respuesta = respuesta
+            mensaje.fecha_respuesta = tz.now()
+            mensaje.respondido = True
+            mensaje.leido = True
+            mensaje.save()
+            
+            # Enviar email al cliente
+            try:
+                # Email en HTML
+                from django.template.loader import render_to_string
+                from django.core.mail import EmailMessage
+                
+                html_message = render_to_string('frontend/emails/respuesta_cliente.html', {
+                    'nombre': mensaje.nombre,
+                    'respuesta': respuesta,
+                    'mensaje_original': mensaje.mensaje,
+                })
+                
+                email = EmailMessage(
+                    subject=f'Respuesta a tu mensaje - Meimei Estética',
+                    body=html_message,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=[mensaje.email],
+                )
+                email.content_subtype = 'html'
+                email.send(fail_silently=False)
+                
+                messages.success(request, f'✅ Respuesta enviada a {mensaje.nombre}')
+            except Exception as e:
+                messages.error(request, f'❌ Error al enviar el email: {e}')
+        else:
+            messages.error(request, 'Por favor, escribe un mensaje antes de enviar.')
+    
+    return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/panel/mensajes/'))
