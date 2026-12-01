@@ -51,33 +51,23 @@ class ImagenGaleria(models.Model):
     def __str__(self):
         return self.titulo or f"Imagen {self.id} - {self.get_categoria_display()}"
 
-class MensajeContacto(models.Model):
-    """Modelo para almacenar mensajes del formulario de contacto"""
-    
-    SERVICIO_CHOICES = [
-        ('', 'Selecciona un servicio...'),
-        ('masaje-descontracturante', 'Masaje Descontracturante'),
-        ('masaje-relajante', 'Masaje Relajante'),
-        ('masaje-terapeutico', 'Masaje Terapéutico'),
-        ('masaje-piedras', 'Masaje con Piedras Calientes'),
-        ('corte', 'Corte y Peinado'),
-        ('coloracion', 'Coloración'),
-        ('tratamiento', 'Tratamientos Capilares'),
-        ('alisado', 'Alisados'),
-        ('recogido', 'Recogidos y Bodas'),
-        ('infantil', 'Peluquería Infantil'),
-        ('otros', 'Otros'),
-    ]
-    
+class MensajeContacto(models.Model):    
     nombre = models.CharField('Nombre completo', max_length=100)
     email = models.EmailField('Correo electrónico')
     telefono = models.CharField('Teléfono', max_length=20, blank=True)
-    servicio = models.CharField('Servicio de interés', max_length=50, choices=SERVICIO_CHOICES, blank=True)
+    servicio = models.ForeignKey(
+        Servicio,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name='Servicio de interés',
+        related_name='mensajes_contacto',
+    )
     mensaje = models.TextField('Mensaje')
     fecha_envio = models.DateTimeField('Fecha de envío', default=timezone.now)
     leido = models.BooleanField('Leído', default=False)
     
-    # ✅ NUEVOS CAMPOS PARA RESPUESTAS
+    # NUEVOS CAMPOS PARA RESPUESTAS
     respuesta = models.TextField('Respuesta', blank=True, null=True)
     fecha_respuesta = models.DateTimeField('Fecha de respuesta', blank=True, null=True)
     respondido = models.BooleanField('Respondido', default=False)

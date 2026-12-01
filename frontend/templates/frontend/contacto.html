@@ -35,6 +35,124 @@
         position: relative;
         z-index: 1;
     }
+    
+    .contacto-section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    }
+
+    .contacto-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    .contacto-form-wrapper h2,
+    .contacto-info h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: var(--rosa-oscuro);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--gris-oscuro);
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        border: 2px solid var(--rosa-tarjeta);
+        border-radius: var(--borde-redondo);
+        font-family: var(--fuente-texto);
+        font-size: 1rem;
+        transition: var(--transicion-rapida);
+        background: var(--blanco);
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--rosa-intenso);
+        box-shadow: 0 0 0 4px rgba(212, 112, 138, 0.15);
+    }
+
+    .error-message {
+        color: #e74c3c;
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: block;
+    }
+
+    .alert {
+        padding: 1rem 1.2rem;
+        border-radius: var(--borde-redondo);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border-left: 4px solid #28a745;
+    }
+
+    .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+    }
+
+    .info-block {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .info-block i {
+        font-size: 1.5rem;
+        color: var(--rosa-intenso);
+        background: var(--rosa-suave);
+        padding: 0.8rem;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .info-block h4 {
+        margin-bottom: 0.3rem;
+        color: var(--negro);
+    }
+
+    .info-block p {
+        color: var(--gris-oscuro);
+        margin: 0;
+    }
+
+    .mapa-wrapper {
+        margin-top: 2rem;
+        border-radius: var(--borde-redondo-grande);
+        overflow: hidden;
+        box-shadow: var(--sombra-media);
+    }
+
+    @media (max-width: 768px) {
+        .contacto-grid {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+    }
 </style>
 {% endblock %}
 
@@ -43,6 +161,35 @@
     <h1>¿Hablamos? 💬</h1>
     <p>Estamos aquí para escucharte y acompañarte en tu camino al bienestar</p>
 </section>
+
+<section class="contacto-section">
+    <div class="contacto-grid">
+
+        <div class="contacto-form-wrapper">
+            <h2>Envíanos un mensaje</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="error-message">{{ field.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn-primary">Enviar mensaje</button>
+            </form>
+        </div>
 
 <section class="page-content">
     {% if messages %}
