@@ -32,75 +32,6 @@ def peluqueria(request):
 def galeria(request):
     return render(request, 'frontend/galeria.html')
 
-def enviar_email_contacto(mensaje):
-
-    """Envía un email con los datos del formulario de contacto"""
-    
-    # Asunto del email
-    subject = f"Nuevo mensaje de contacto - Meimei Estética - {mensaje.nombre}"
-    
-    # Mensaje para el administrador (email)
-    admin_message = render_to_string('frontend/emails/contacto_admin.html', {
-        'nombre': mensaje.nombre,
-        'email': mensaje.email,
-        'telefono': mensaje.telefono or 'No especificado',
-        'servicio': mensaje.get_servicio_display() or 'No especificado',
-        'mensaje': mensaje.mensaje,
-        'fecha': mensaje.fecha_envio.strftime('%d/%m/%Y %H:%M'),
-    })
-    
-    # Mensaje para el cliente (confirmación)
-    client_message = render_to_string('frontend/emails/contacto_cliente.html', {
-        'nombre': mensaje.nombre,
-    })
-    
-    # Email para el administrador
-    email_admin = EmailMessage(
-        subject=subject,
-        body=admin_message,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        to=[settings.CONTACT_EMAIL] if hasattr(settings, 'CONTACT_EMAIL') else [settings.DEFAULT_FROM_EMAIL],
-        reply_to=[mensaje.email],
-    )
-    email_admin.content_subtype = 'html'
-    email_admin.send(fail_silently=False)
-    
-    # Email de confirmación para el cliente
-    email_cliente = EmailMessage(
-        subject="¡Gracias por contactar con Meimei Estética!",
-        body=client_message,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        to=[mensaje.email],
-    )
-    email_cliente.content_subtype = 'html'
-    email_cliente.send(fail_silently=False)
-
-@staff_member_required
-def panel_mensajes(request):
-    """Panel para que tu madre vea los mensajes de contacto"""
-    
-    # Obtener todos los mensajes
-    mensajes = MensajeContacto.objects.all().order_by('-fecha_envio')
-    
-    # Contadores
-    total = mensajes.count()
-    no_leidos = mensajes.filter(leido=False).count()
-    no_respondidos = mensajes.filter(respondido=False).count()
-    
-    # Paginación
-    paginator = Paginator(mensajes, 10)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
-    
-    context = {
-        'page_obj': page_obj,
-        'total': total,
-        'no_leidos': no_leidos,
-        'no_respondidos': no_respondidos,
-    }
-    
-    return render(request, 'frontend/panel_mensajes.html', context)
-
 @staff_member_required
 def enviar_respuesta(request, mensaje_id):
     """Envía una respuesta al cliente y la guarda en la base de datos"""
@@ -289,3 +220,30 @@ def enviar_email_contacto(mensaje):
     )
     email_cliente.content_subtype = 'html'
     email_cliente.send(fail_silently=False)
+
+
+@staff_member_required
+def panel_mensajes(request):
+    """Panel para que tu madre vea los mensajes de contacto"""
+    
+    # Obtener todos los mensajes
+    mensajes = MensajeContacto.objects.all().order_by('-fecha_envio')
+    
+    # Contadores
+    total = mensajes.count()
+    no_leidos = mensajes.filter(leido=False).count()
+    no_respondidos = mensajes.filter(respondido=False).count()
+    
+    # Paginación
+    paginator = Paginator(mensajes, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'total': total,
+        'no_leidos': no_leidos,
+        'no_respondidos': no_respondidos,
+    }
+    
+    return render(request, 'frontend/panel_mensajes.html', context)
