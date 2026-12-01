@@ -32,13 +32,6 @@ def peluqueria(request):
 def galeria(request):
     return render(request, 'frontend/galeria.html')
 
-@staff_member_required
-def marcar_leido(request, mensaje_id):
-    """Marca un mensaje como leído o no leído"""
-    mensaje = get_object_or_404(MensajeContacto, id=mensaje_id)
-    mensaje.leido = not mensaje.leido
-    mensaje.save()
-    return redirect('frontend:panel_mensajes')
 
 def masajes(request):
     servicios = Servicio.objects.filter(categoria='masaje', activo=True).order_by('orden')
@@ -176,7 +169,6 @@ def enviar_email_contacto(mensaje):
     email_cliente.content_subtype = 'html'
     email_cliente.send(fail_silently=False)
 
-
 @staff_member_required
 def panel_mensajes(request):
     """Panel para que tu madre vea los mensajes de contacto"""
@@ -247,3 +239,10 @@ def enviar_respuesta(request, mensaje_id):
             messages.error(request, 'Por favor, escribe un mensaje antes de enviar.')
     
     return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/panel/mensajes/'))
+
+@staff_member_required
+def marcar_leido(request, mensaje_id):
+    mensaje = get_object_or_404(MensajeContacto, id=mensaje_id)
+    mensaje.leido = not mensaje.leido
+    mensaje.save()
+    return redirect('frontend:panel_mensajes')
