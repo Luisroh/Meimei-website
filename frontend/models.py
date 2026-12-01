@@ -77,7 +77,7 @@ class MensajeContacto(models.Model):
     fecha_envio = models.DateTimeField('Fecha de envío', default=timezone.now)
     leido = models.BooleanField('Leído', default=False)
     
-    # ✅ NUEVOS CAMPOS PARA RESPUESTAS
+    # NUEVOS CAMPOS PARA RESPUESTAS
     respuesta = models.TextField('Respuesta', blank=True, null=True)
     fecha_respuesta = models.DateTimeField('Fecha de respuesta', blank=True, null=True)
     respondido = models.BooleanField('Respondido', default=False)
