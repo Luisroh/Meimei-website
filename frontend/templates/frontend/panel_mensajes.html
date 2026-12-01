@@ -132,8 +132,6 @@
 </section>
 
 <style>
-    /* ... todos los estilos de antes ... */
-
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -355,10 +353,9 @@
 
 <script>
     function marcarLeido(mensajeId) {
-        // Crear formulario para marcar como leído
         const form = document.createElement('form');
         form.method = 'POST';
-        form.action = `/panel/mensajes/marcar/${mensajeId}/`;
+        form.action = `/mei-contesta-mei/marcar/${mensajeId}/`;
 
         const csrfInput = document.createElement('input');
         csrfInput.type = 'hidden';

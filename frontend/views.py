@@ -3,14 +3,13 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.paginator import Paginator
 from django.utils import timezone as tz
-from datetime import timedelta
+from datetime import timedelta, datetime
 from django.core.mail import send_mail, EmailMessage
 from django.conf import settings
 from django.template.loader import render_to_string
 from django.http import HttpResponseRedirect
 from .forms import ContactoForm
 from .models import MensajeContacto, Servicio, ImagenGaleria
-import datetime
 import requests
 
 def home(request):
@@ -71,7 +70,7 @@ def contacto(request):
         # RATE LIMITING MANUAL
         if 'last_submit_time' in request.session:
             last_submit_str = request.session['last_submit_time']
-            last_submit = datetime.datetime.fromisoformat(last_submit_str)
+            last_submit = datetime.fromisoformat(last_submit_str)
             now = tz.now()
             time_diff = now - last_submit
             
