@@ -32,7 +32,6 @@ def peluqueria(request):
 def galeria(request):
     return render(request, 'frontend/galeria.html')
 
-
 def masajes(request):
     servicios = Servicio.objects.filter(categoria='masaje', activo=True).order_by('orden')
     context = {
@@ -72,7 +71,7 @@ def contacto(request):
         # RATE LIMITING MANUAL
         if 'last_submit_time' in request.session:
             last_submit_str = request.session['last_submit_time']
-            last_submit = datetime.fromisoformat(last_submit_str)
+            last_submit = datetime.datetime.fromisoformat(last_submit_str)
             now = tz.now()
             time_diff = now - last_submit
             
