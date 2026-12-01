@@ -1,5 +1,5 @@
 from django import forms
-from .models import MensajeContacto
+from .models import MensajeContacto, Servicio
 
 class ContactoForm(forms.ModelForm):
 
@@ -34,8 +34,10 @@ class ContactoForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Añadir clases CSS adicionales
-        self.fields['servicio'].widget.choices = [('', 'Selecciona un servicio...')] + list(MensajeContacto.SERVICIO_CHOICES)[1:]
+        self.fields['servicio'].queryset = Servicio.objects.filter(activo=True).order_by('categoria', 'orden')
+        self.fields['servicio'].empty_label = 'Selecciona un servicio...'
+        self.fields['servicio'].empty_label = 'Selecciona un servicio...'
+        self.fields['servicio'].required = False
         self.fields['nombre'].label = 'Nombre completo *'
         self.fields['email'].label = 'Correo electrónico *'
         self.fields['mensaje'].label = 'Mensaje *'
