@@ -14,4 +14,5 @@ urlpatterns = [
     path('mei-contesta-mei/', views.panel_mensajes, name='panel_mensajes'),
     path('mei-contesta-mei/marcar/<int:mensaje_id>/', views.marcar_leido, name='marcar_leido'),
     path('mei-contesta-mei/responder/<int:mensaje_id>/', views.enviar_respuesta, name='enviar_respuesta'),
+    path('css/base.css', views.serve_base_css, name='base_css'),
 ]

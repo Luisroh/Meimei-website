@@ -11,6 +11,9 @@ from django.http import HttpResponseRedirect
 from .forms import ContactoForm
 from .models import MensajeContacto, Servicio, ImagenGaleria
 import requests
+from django.http import FileResponse
+from pathlib import Path
+
 
 def home(request):
     servicios_destacados = Servicio.objects.filter(activo=True).order_by('orden')[:4]
@@ -240,3 +243,7 @@ def marcar_leido(request, mensaje_id):
     mensaje.leido = not mensaje.leido
     mensaje.save()
     return redirect('frontend:panel_mensajes')
+
+def serve_base_css(request):
+    css_path = Path(settings.BASE_DIR) / 'frontend' / 'static' / 'css' / 'base.css'
+    return FileResponse(open(css_path, 'rb'), content_type='text/css')
