@@ -64,7 +64,7 @@
                 alt="{{ servicio.nombre }}">
             {% endif %}
             <h3>{{ servicio.nombre }}</h3>
-            <p>{{ servicio.descripcion|truncatechars:80 }}</p>
+            {% comment %} <p>{{ servicio.descripcion|truncatechars:175 }}</p> {% endcomment %}
             <a href="{% if servicio.categoria == 'masaje' %}{% url 'frontend:masajes' %}{% else %}{% url 'frontend:peluqueria' %}{% endif %}"
                 class="btn-outline">Ver más</a>
         </div>
