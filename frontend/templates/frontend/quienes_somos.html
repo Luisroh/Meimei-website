@@ -37,13 +37,18 @@
                 al trabajo, llenando el espacio de alegría, amor incondicional y esa energía especial
                 que solo los animales saben dar.
             </p>
+        </div>
 
-            <h3>Nuestra filosofía</h3>
+        <div class="about-image">
+            <img src="{% static 'images/recepción (3).jpeg' %}" alt="Nuestro salón Meimei">
+            <div class="about-image-caption">
+                <p>Nuestro rincón de paz y bienestar</p>
+            </div>
+        </div>
+
+        
             <ul class="philosophy-list">
-                <li>
-                    <i class="fas fa-heart"></i>
-                    <strong>Empatía:</strong> Escuchamos tu cuerpo y tus necesidades.
-                </li>
+                <h2>Nuestra filosofía</h2> <br>
                 <li>
                     <i class="fas fa-leaf"></i>
                     <strong>Energía:</strong> Cada masaje es una transmisión de buenas vibraciones.
@@ -52,6 +57,8 @@
                     <i class="fas fa-spa"></i>
                     <strong>Sanación:</strong> El masaje como herramienta de bienestar integral.
                 </li>
+            </ul>
+            <ul class="philosophy-list">
                 <li>
                     <i class="fas fa-hand-holding-heart"></i>
                     <strong>Pasión:</strong> Amamos lo que hacemos y se nota en cada detalle.
@@ -64,23 +71,21 @@
                     <i class="fas fa-leaf"></i>
                     <strong>El masaje es sanación:</strong> Cada sesión es un acto de cuidado profundo.
                 </li>
+            </ul>
+            <ul class="philosophy-list">
+                <li>
+                    <i class="fas fa-heart"></i>
+                    <strong>Empatía:</strong> Escuchamos tu cuerpo y tus necesidades.
+                </li>
                 <li>
                     <i class="fas fa-spa"></i>
-                    <strong>Conexión y empatía:</strong> Escuchamos lo que tu cuerpo necesita decir.
+                    <strong>Conexión:</strong> Escuchamos lo que tu cuerpo necesita decir.
                 </li>
                 <li>
                     <i class="fas fa-paw"></i>
                     <strong>Amor por los animales:</strong> Meimei nos recuerda que el amor más puro existe.
                 </li>
             </ul>
-        </div>
-
-        <div class="about-image">
-            <img src="{% static 'images/recepción (3).jpeg' %}" alt="Nuestro salón Meimei">
-            <div class="about-image-caption">
-                <p>Nuestro rincón de paz y bienestar</p>
-            </div>
-        </div>
     </div>
 
     <div class="testimonial-quote">
@@ -129,18 +134,23 @@
 
     .philosophy-list li {
         padding: 1rem 0;
+        margin: 0.5rem;
         border-bottom: 1px solid var(--rosa-suave);
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 1rem;
         font-size: 1.1rem;
+        border-radius: 25px;
+        border-color: var(--verde-planta);
+        background-color: var(--rosa-suave) 
     }
 
     .philosophy-list li i {
         color: var(--rosa-intenso);
         font-size: 1.5rem;
         width: 35px;
+        padding-left: 0.3rem;
     }
 
     .about-image img {
