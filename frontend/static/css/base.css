@@ -1,16 +1,16 @@
 :root {
     --blanco: #FFFFFF;
-    --crema-suave: #F0F5F0;
-    --crema-tarjeta: #E0EBE0;
-    --crema-claro: #C8DCC8;
-    --dorado-acento: #D4AF37;
-    --verde-intenso: #2E7D32;
-    --verde-oscuro: #1B5E20;
+    --rosa-suave: #F0F5F0;
+    --rosa-tarjeta: #E0EBE0;
+    --rosa-acento: #D4AF37;
+    --rosa-claro: #C8DCC8;
+    --rosa-intenso: #2E7D32;
+    --rosa-oscuro: #1B5E20;
     --negro: #1A1A1A;
     --gris-oscuro: #333333;
     --gris-claro: #F5F5F5;
-    --verde-planta: #2E7D32;
     --verde-claro: #C8DCC8;
+    --verde-planta: #2E7D32;
     --verde-musgo: #1B5E20;
 
     --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -230,7 +230,7 @@ ul {
 }
 
 /* ========================================
-   HERO SECTION (HOME)
+    HERO SECTION (HOME)
    ======================================== */
 .hero {
     min-height: 100vh;
@@ -403,7 +403,7 @@ ul {
 }
 
 /* ========================================
-   PREVIEW DE SERVICIOS (HOME)
+    PREVIEW DE SERVICIOS (HOME)
    ======================================== */
 .preview-services {
     padding: 5rem 2rem;
@@ -441,11 +441,17 @@ ul {
     height: 250px;
     width: 100%;
     object-fit: cover;
+    background-color: var(--verde-planta);
 }
 
 .service-card h3 {
     padding: 1.5rem 1.5rem 0.5rem;
     font-size: 1.5rem;
+    text-align: center;
+}
+
+.service-card a {
+    justify-content: center;
 }
 
 .service-card p {
@@ -583,11 +589,11 @@ ul {
 }
 
 /* ========================================
-   PÁGINAS INTERNAS
+    PÁGINAS INTERNAS
    ======================================== */
 .page-header {
     padding: 10rem 2rem 4rem;
-    background: linear-gradient(135deg, var(--rosa-suave), var(--blanco));
+    background: linear-gradient(135deg, var(--rosa-suave), var(--rosa-suave));
     text-align: center;
 }
 
@@ -610,7 +616,7 @@ ul {
 }
 
 /* ========================================
-   ANIMACIONES
+    ANIMACIONES
    ======================================== */
 @keyframes fadeInUp {
     from {
@@ -906,8 +912,7 @@ ul {
     outline: none;
     border-color: var(--rosa-intenso);
     background: var(--blanco);
-    box-shadow:
-        0 0 0 4px rgba(212, 112, 138, 0.08),
+    box-shadow: 0 0 0 4px rgba(212, 112, 138, 0.08),
         0 4px 15px rgba(212, 112, 138, 0.05);
     transform: translateY(-1px);
 }
