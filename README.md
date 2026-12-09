@@ -41,7 +41,6 @@ Te invitamos a descubrir los servicios, conocer la historia del salón, ver la g
 - ✂️ **Servicios de peluquería** — catálogo dinámico desde la base de datos
 - 🖼️ **Galería** — imágenes gestionadas desde el admin, almacenadas en Cloudflare R2
 - 📬 **Contacto** — formulario funcional con envío de email y panel de gestión de mensajes
-- 🔐 **Panel privado** (`/mei-contesta-mei/`) — para que Paola gestione los mensajes recibidos y responda directamente desde la web
 - 🎨 **Diseño responsive** — móvil, tablet y escritorio con la paleta del salón
 
 ---
