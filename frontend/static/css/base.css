@@ -712,6 +712,7 @@ ul {
         gap: 1.5rem;
         box-shadow: var(--sombra-media);
         border-top: 2px solid var(--rosa-suave);
+        z-index: 999;
     }
 
     .nav-menu.active {
@@ -723,9 +724,16 @@ ul {
     }
 
     .dropdown-menu {
+        display: none;
         position: static;
         box-shadow: none;
         padding: 0.5rem 0 0 1.5rem;
+        background: transparent;
+        border: none;
+    }
+
+    .dropdown.active .dropdown-menu {
+        display: block;
     }
 
     .btn-cta {
@@ -823,13 +831,10 @@ ul {
     display: none;
 }
 
-/* frontend/static/css/base.css - REEMPLAZAR los estilos de formulario */
-
 /* ========================================
    FORMULARIO DE CONTACTO - ESTILO MEIMEI 🌸
    ======================================== */
 
-/* Contenedor del formulario */
 .contact-form-section {
     background: var(--blanco);
     padding: 3rem;
@@ -860,7 +865,6 @@ ul {
     transform: rotate(-10deg);
 }
 
-/* Grupo de formulario */
 .form-group {
     margin-bottom: 2rem;
     position: relative;
@@ -889,7 +893,6 @@ ul {
     font-weight: 700;
 }
 
-/* Inputs con estilo Meimei */
 .form-input {
     width: 100%;
     padding: 1rem 1.2rem;
@@ -930,7 +933,6 @@ ul {
     transform: translateX(5px);
 }
 
-/* Input con ícono decorativo */
 .form-group.icon-input {
     position: relative;
 }
@@ -955,7 +957,6 @@ ul {
     transform: translateY(-50%) scale(1.1);
 }
 
-/* Textarea con estilo especial */
 textarea.form-input {
     resize: vertical;
     min-height: 150px;
@@ -968,7 +969,6 @@ textarea.form-input:focus {
     min-height: 180px;
 }
 
-/* Estado de error */
 .form-input.error {
     border-color: #ef5350;
     background: #fff5f5;
@@ -984,7 +984,6 @@ textarea.form-input:focus {
     color: #ef9a9a;
 }
 
-/* Mensaje de error */
 .error-message {
     display: block;
     color: #ef5350;
@@ -1003,7 +1002,6 @@ textarea.form-input:focus {
     margin-right: 0.4rem;
 }
 
-/* Select personalizado */
 select.form-input {
     appearance: none;
     -webkit-appearance: none;
@@ -1030,7 +1028,6 @@ select.form-input option {
     color: var(--negro);
 }
 
-/* Botón de envío mejorado */
 .btn-primary.btn-large {
     width: 100%;
     padding: 1.2rem;
@@ -1069,10 +1066,6 @@ select.form-input option {
     cursor: not-allowed;
     transform: none;
 }
-
-/* ========================================
-   RESPONSIVE FORMULARIO
-   ======================================== */
 
 @media (max-width: 768px) {
     .contact-form-section {
