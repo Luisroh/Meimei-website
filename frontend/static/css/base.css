@@ -1098,14 +1098,14 @@ select.form-input option {
         position: relative;
         flex-wrap: nowrap;
     }
-
+    
     .nav-toggle {
         display: block;
         position: absolute;
         right: 0;
         top: 50%;
         transform: translateY(-50%);
-        z-index: 1001;
+       z-index: 1002;
         background: transparent;
         border: none;
         font-size: 2rem;
@@ -1116,9 +1116,11 @@ select.form-input option {
 
     .nav-logo {
         flex: 1;
+         z-index: 1;
     }
 
     .nav-menu {
         top: calc(100% + 10px);
+        z-index: 1000;
     }
 }
