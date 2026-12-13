@@ -1,3 +1,6 @@
+/* ========================================
+   VARIABLES Y RESET
+   ======================================== */
 :root {
     --blanco: #FFFFFF;
     --rosa-suave: #F0F5F0;
@@ -45,11 +48,7 @@ body {
     overflow-x: hidden;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
+h1, h2, h3, h4, h5 {
     font-family: var(--fuente-titulos);
     font-weight: 700;
     line-height: 1.2;
@@ -72,7 +71,7 @@ ul {
 }
 
 /* ========================================
-    HEADER Y NAVBAR
+   HEADER Y NAVBAR
    ======================================== */
 .header {
     position: fixed;
@@ -101,6 +100,7 @@ ul {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 /* Logo */
@@ -218,7 +218,7 @@ ul {
     box-shadow: 0 6px 25px rgba(212, 112, 138, 0.4);
 }
 
-/* Menú hamburguesa (mobile) */
+/* Menú hamburguesa (mobile) - solo se muestra en @media */
 .nav-toggle {
     display: none;
     background: none;
@@ -230,7 +230,7 @@ ul {
 }
 
 /* ========================================
-    HERO SECTION (HOME)
+   HERO SECTION (HOME)
    ======================================== */
 .hero {
     min-height: 100vh;
@@ -403,7 +403,7 @@ ul {
 }
 
 /* ========================================
-    PREVIEW DE SERVICIOS (HOME)
+   PREVIEW DE SERVICIOS (HOME)
    ======================================== */
 .preview-services {
     padding: 5rem 2rem;
@@ -450,10 +450,6 @@ ul {
     text-align: center;
 }
 
-.service-card a {
-    justify-content: center;
-}
-
 .service-card p {
     padding: 0 1.5rem 1.5rem;
     color: var(--gris-oscuro);
@@ -478,7 +474,6 @@ ul {
     margin: 0 auto;
 }
 
-/* Mensaje inspirador */
 .footer-message {
     text-align: center;
     padding: 2rem;
@@ -502,7 +497,6 @@ ul {
     margin-top: 0.5rem;
 }
 
-/* Grid del footer */
 .footer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -546,7 +540,6 @@ ul {
     width: 25px;
 }
 
-/* Redes sociales */
 .social-links {
     display: flex;
     gap: 1rem;
@@ -574,7 +567,6 @@ ul {
     box-shadow: var(--sombra-media);
 }
 
-/* Copyright */
 .footer-bottom {
     text-align: center;
     padding-top: 2rem;
@@ -589,7 +581,7 @@ ul {
 }
 
 /* ========================================
-    PÁGINAS INTERNAS
+   PÁGINAS INTERNAS
    ======================================== */
 .page-header {
     padding: 10rem 2rem 4rem;
@@ -616,60 +608,33 @@ ul {
 }
 
 /* ========================================
-    ANIMACIONES
+   ANIMACIONES
    ======================================== */
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInRight {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes pulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.2);
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
 }
 
 /* ========================================
    RESPONSIVE
    ======================================== */
-/* Tablets y pantallas medianas */
+
+/* Tablets */
 @media (max-width: 1024px) {
     .hero {
         grid-template-columns: 1fr;
@@ -696,8 +661,30 @@ ul {
 
 /* Móviles */
 @media (max-width: 768px) {
+    /* --- NAV MÓVIL --- */
+    .nav-container {
+        position: relative;
+    }
+
     .nav-toggle {
         display: block;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1002;
+        background: transparent;
+        border: none;
+        font-size: 2rem;
+        color: var(--rosa-intenso);
+        cursor: pointer;
+        padding: 0.5rem;
+        width: auto;
+        height: auto;
+    }
+
+    .nav-logo {
+        flex: 1;
     }
 
     .nav-menu {
@@ -712,7 +699,7 @@ ul {
         gap: 1.5rem;
         box-shadow: var(--sombra-media);
         border-top: 2px solid var(--rosa-suave);
-        z-index: 999;
+        z-index: 1000;
     }
 
     .nav-menu.active {
@@ -740,6 +727,7 @@ ul {
         display: none;
     }
 
+    /* --- HOME MÓVIL --- */
     .hero {
         padding: 7rem 1.5rem 2rem;
     }
@@ -799,42 +787,18 @@ ul {
 /* ========================================
    UTILIDADES
    ======================================== */
-.text-center {
-    text-align: center;
-}
-
-.mt-1 {
-    margin-top: 1rem;
-}
-
-.mt-2 {
-    margin-top: 2rem;
-}
-
-.mt-3 {
-    margin-top: 3rem;
-}
-
-.mb-1 {
-    margin-bottom: 1rem;
-}
-
-.mb-2 {
-    margin-bottom: 2rem;
-}
-
-.mb-3 {
-    margin-bottom: 3rem;
-}
-
-.hidden {
-    display: none;
-}
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mt-3 { margin-top: 3rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.mb-3 { margin-bottom: 3rem; }
+.hidden { display: none; }
 
 /* ========================================
    FORMULARIO DE CONTACTO - ESTILO MEIMEI 🌸
    ======================================== */
-
 .contact-form-section {
     background: var(--blanco);
     padding: 3rem;
@@ -873,12 +837,11 @@ ul {
 .form-group label {
     display: block;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.75rem;
     color: var(--negro);
     margin-bottom: 0.5rem;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    font-size: 0.75rem;
     opacity: 0.7;
     transition: var(--transicion-rapida);
 }
@@ -915,8 +878,7 @@ ul {
     outline: none;
     border-color: var(--rosa-intenso);
     background: var(--blanco);
-    box-shadow: 0 0 0 4px rgba(212, 112, 138, 0.08),
-        0 4px 15px rgba(212, 112, 138, 0.05);
+    box-shadow: 0 0 0 4px rgba(212, 112, 138, 0.08), 0 4px 15px rgba(212, 112, 138, 0.05);
     transform: translateY(-1px);
 }
 
@@ -1014,10 +976,7 @@ select.form-input {
     background-color: #fcf8fa;
 }
 
-select.form-input:hover {
-    background-color: var(--blanco);
-}
-
+select.form-input:hover,
 select.form-input:focus {
     background-color: var(--blanco);
 }
