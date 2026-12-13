@@ -1053,4 +1053,46 @@ select.form-input option {
         font-size: 0.95rem;
         padding: 1rem;
     }
+
+       .navbar {
+        padding: 0.6rem 1rem;
+    }
+
+    .nav-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .nav-logo {
+        font-size: 1.4rem;
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Botón fijo a la pantalla, no al contenedor */
+    .nav-toggle {
+        display: block !important;
+        position: fixed !important;
+        top: 1.2rem !important;
+        right: 1rem !important;
+        left: auto !important;
+        transform: none !important;
+        z-index: 1002 !important;
+        background: var(--blanco) !important;
+        border: 2px solid var(--rosa-tarjeta) !important;
+        border-radius: 50% !important;
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.4rem !important;
+        color: var(--rosa-intenso) !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: var(--sombra-suave) !important;
+    }
+
+    .nav-menu {
+        top: 60px;
+    }
 }
